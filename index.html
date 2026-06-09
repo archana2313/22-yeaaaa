@@ -143,7 +143,113 @@ font-size:16px;
 button:hover{
 opacity:.9;
 }
+/* ENVELOPE PAGE */
 
+#envelopePage{
+display:none;
+height:100vh;
+justify-content:center;
+align-items:center;
+background:url('background.jpg');
+background-size:cover;
+background-position:center;
+position:relative;
+}
+
+#envelopePage::before{
+content:"";
+position:absolute;
+inset:0;
+background:rgba(255,255,255,.65);
+backdrop-filter:blur(5px);
+}
+
+.envelope-container{
+position:relative;
+z-index:2;
+text-align:center;
+}
+
+.envelope{
+width:220px;
+height:140px;
+background:#f7e7d7;
+position:relative;
+cursor:pointer;
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.flap{
+position:absolute;
+top:0;
+left:0;
+width:0;
+height:0;
+border-left:110px solid transparent;
+border-right:110px solid transparent;
+border-top:80px solid #e8d1b8;
+transform-origin:top;
+transition:.8s;
+}
+
+.letter-peek{
+position:absolute;
+bottom:20px;
+width:100%;
+font-size:35px;
+}
+
+.tap-text{
+margin-top:25px;
+font-size:18px;
+}
+
+/* OPEN ANIMATION */
+
+.envelope.open .flap{
+transform:rotateX(180deg);
+}
+
+/* GIFT PAGE */
+
+#giftPage{
+display:none;
+height:100vh;
+justify-content:center;
+align-items:center;
+background:url('background.jpg');
+background-size:cover;
+background-position:center;
+position:relative;
+}
+
+#giftPage::before{
+content:"";
+position:absolute;
+inset:0;
+background:rgba(255,255,255,.65);
+backdrop-filter:blur(5px);
+}
+
+.gift-paper{
+position:relative;
+z-index:2;
+background:#fffdf7;
+width:85%;
+max-width:340px;
+padding:40px 20px;
+text-align:center;
+box-shadow:0 12px 35px rgba(0,0,0,.15);
+}
+
+.gift-paper h1{
+margin-bottom:15px;
+}
+
+.gift-paper p{
+margin-bottom:25px;
+line-height:1.5;
+}
 </style>
 </head>
 <body>
@@ -191,7 +297,52 @@ Open
 </div>
 
 </section>
+<!-- ENVELOPE PAGE -->
 
+<section id="envelopePage">
+
+<div class="envelope-container">
+
+<div class="envelope" id="envelope">
+
+<div class="flap"></div>
+
+<div class="letter-peek">
+💌
+</div>
+
+</div>
+
+<p class="tap-text">
+Tap the envelope
+</p>
+
+</div>
+
+</section>
+
+<!-- THESE ARE FOR YOU -->
+
+<section id="giftPage">
+
+<div class="gift-paper">
+
+<div class="tape1"></div>
+<div class="tape2"></div>
+
+<h1>These Are For You ❤️</h1>
+
+<p>
+A few little things made with lots of love.
+</p>
+
+<button id="continueGift">
+Open Them
+</button>
+
+</div>
+
+</section>
 <script>
 
 setTimeout(()=>{
@@ -204,10 +355,33 @@ document.getElementById("cover").style.display="flex";
 
 document.getElementById("openBtn").addEventListener("click",()=>{
 
-alert("Part 2 will connect here 💌");
+document.getElementById("cover").style.display="none";
+
+document.getElementById("envelopePage").style.display="flex";
+
+});
+  const envelope = document.getElementById("envelope");
+
+envelope.addEventListener("click",()=>{
+
+envelope.classList.add("open");
+
+setTimeout(()=>{
+
+document.getElementById("envelopePage").style.display="none";
+
+document.getElementById("giftPage").style.display="flex";
+
+},1000);
 
 });
 
+document.getElementById("continueGift")
+.addEventListener("click",()=>{
+
+alert("Part 3 connects here ❤️");
+
+});
 </script>
 
 </body>
